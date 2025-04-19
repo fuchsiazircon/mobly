@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cb937e_c0cbaeb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23215
+      },
+      "writtenOn": "2025-04-19T01:51:52Z",
+      "side": 1,
+      "message": "The % in a pontis TCP serial spec causes issues, this appears to mollify the python logger. (Escaping % with %%)",
+      "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "The % in a pontis TCP serial spec causes issues, this appears to mollify the python logger. (Escaping % with %%)",
       "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82088b96_92bee610",
+        "filename": "mobly/controllers/android_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 28851
+      },
+      "writtenOn": "2025-04-21T21:52:09Z",
+      "side": 1,
+      "message": "nit: Comment why you are doing this replace",
+      "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

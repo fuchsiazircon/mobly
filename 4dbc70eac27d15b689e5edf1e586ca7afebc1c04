@@ -106,6 +106,42 @@
       "parentUuid": "dfdf2219_1d3ecc2d",
       "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cd6f47_404aec97",
+        "filename": "mobly/controllers/android_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 23215
+      },
+      "writtenOn": "2025-04-22T01:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82088b96_92bee610",
+      "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0191e55_af33bd6e",
+        "filename": "mobly/controllers/android_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 23215
+      },
+      "writtenOn": "2025-04-22T01:29:15Z",
+      "side": 1,
+      "message": "How about we land this change and I\u0027ll push this upstream too? Then the down-merge should remove the local CL?",
+      "parentUuid": "6d14ae0e_367cf38d",
+      "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

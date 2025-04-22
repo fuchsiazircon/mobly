@@ -88,6 +88,24 @@
       ],
       "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d14ae0e_367cf38d",
+        "filename": "mobly/controllers/android_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 63809
+      },
+      "writtenOn": "2025-04-22T00:05:06Z",
+      "side": 1,
+      "message": "and update the mobly version in fuchsia to use version with this fix (similar to tqr/971539)",
+      "parentUuid": "dfdf2219_1d3ecc2d",
+      "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

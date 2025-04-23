@@ -142,6 +142,24 @@
       "parentUuid": "6d14ae0e_367cf38d",
       "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1ffd45_9afa8445",
+        "filename": "mobly/controllers/android_device.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 23215
+      },
+      "writtenOn": "2025-04-23T18:33:56Z",
+      "side": 1,
+      "message": "Closing this comment per updated gerrit policy",
+      "parentUuid": "e0191e55_af33bd6e",
+      "revId": "4dbc70eac27d15b689e5edf1e586ca7afebc1c04",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }

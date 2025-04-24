@@ -855,7 +855,7 @@ class AndroidDevice:
 
   @property
   def is_rootable(self):
-    return self.is_adb_detectable() and self.build_info['debuggable'] == '1'
+    return False
 
   @functools.cached_property
   def model(self):

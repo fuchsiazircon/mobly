@@ -17,7 +17,9 @@ import dataclasses
 import enum
 import json
 import re
+import selectors
 import socket
+import time
 from typing import Dict, Union
 
 from mobly import utils
@@ -351,7 +353,7 @@ class SnippetClientV2(client_base.ClientBase):
       return ''
     return f'--user {self.user_id}'
 
-  def _read_protocol_line(self):
+  def _read_protocol_line(self, timeout=30):
     """Reads the next line of instrumentation output relevant to snippets.
 
     This method will skip over lines that don't start with 'SNIPPET ' or
@@ -365,25 +367,46 @@ class SnippetClientV2(client_base.ClientBase):
       errors.ServerStartError: If EOF is reached without any protocol lines
         being read.
     """
-    while True:
-      line = self._proc.stdout.readline().decode('utf-8')
-      if not line:
-        raise errors.ServerStartError(
-            self._device, 'Unexpected EOF when waiting for server to start.'
-        )
 
-      # readline() uses an empty string to mark EOF, and a single newline
-      # to mark regular empty lines in the output. Don't move the strip()
-      # call above the truthiness check, or this method will start
-      # considering any blank output line to be EOF.
-      line = line.strip()
-      if line.startswith('INSTRUMENTATION_RESULT:') or line.startswith(
-          'SNIPPET '
-      ):
-        self.log.debug('Accepted line from instrumentation output: "%s"', line)
-        return line
+    ACCEPTED_PREFIXES = ('INSTRUMENTATION_RESULT:', 'SNIPPET ')
+    start_time = time.time()
 
-      self.log.debug('Discarded line from instrumentation output: "%s"', line)
+    with selectors.DefaultSelector() as selector:
+      selector.register(self._proc.stdout, selectors.EVENT_READ)
+
+      while True:
+        elapsed = time.time() - start_time
+        remaining_time = timeout - elapsed
+        if remaining_time <= 0:
+          raise errors.ServerStartError(
+              self._device, f'Timeout ({timeout}s) waiting for protocol line.'
+          )
+
+        # Wait for the stream to be ready to read, with a timeout.
+        ready = selector.select(timeout=remaining_time)
+        if not ready:
+          # This is the case where selector.select() times out.
+          raise errors.ServerStartError(
+              self._device, f'Timeout ({timeout}s) waiting for protocol line.'
+          )
+
+        # Data is ready, so readline() will not block indefinitely.
+        line_bytes = self._proc.stdout.readline()
+        if not line_bytes:
+          raise errors.ServerStartError(
+              self._device, 'Unexpected EOF when waiting for server to start.'
+          )
+
+        # readline() uses an empty string to mark EOF, and a single newline
+        # to mark regular empty lines in the output. Don't move the strip()
+        # call above the truthiness check, or this method will start
+        # considering any blank output line to be EOF.
+        line = line_bytes.decode('utf-8').strip()
+        if line.startswith(ACCEPTED_PREFIXES):
+          self.log.debug('Accepted line from instrumentation output: "%s"', line)
+          return line
+
+        self.log.debug('Discarded line from instrumentation output: "%s"', line)
 
   def make_connection(self):
     """Makes a connection to the snippet server on the remote device.

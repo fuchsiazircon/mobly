@@ -299,7 +299,9 @@ class SnippetClientV2(client_base.ClientBase):
   def _run_adb_cmd(self, cmd):
     """Starts a long-running adb subprocess and returns it immediately."""
     adb_cmd = [adb.ADB]
-    if self._adb.serial:
+    if self._adb.serial and self._adb.host and self._adb.port:
+      adb_cmd += ['-s', self._adb.serial, '-H', self._adb.host, '-P', str(self._adb.port)]
+    elif self._adb.serial:
       adb_cmd += ['-s', self._adb.serial]
     adb_cmd += ['shell', cmd]
     return utils.start_standing_subprocess(adb_cmd, shell=False)

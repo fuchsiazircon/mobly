@@ -165,8 +165,10 @@ class AdbProxy:
   >> adb.shell('cat /foo > /tmp/file', shell=True)
   """
 
-  def __init__(self, serial=''):
+  def __init__(self, serial='', host='', port=None):
     self.serial = serial
+    self.host = host
+    self.port = port
 
   def _exec_cmd(self, args, shell, timeout, stderr) -> bytes:
     """Executes adb commands.
@@ -281,13 +283,17 @@ class AdbProxy:
       args = utils.cli_cmd_to_string(args)
       # Add quotes around "adb" in case the ADB path contains spaces. This
       # is pretty common on Windows (e.g. Program Files).
-      if self.serial:
+      if self.serial and self.host and self.port:
+        adb_cmd = '"%s" -s "%s" -H "%s" -P "%s" %s %s' % (ADB, self.serial, self.host, str(self.port), name, args)
+      elif self.serial:
         adb_cmd = '"%s" -s "%s" %s %s' % (ADB, self.serial, name, args)
       else:
         adb_cmd = '"%s" %s %s' % (ADB, name, args)
     else:
       adb_cmd = [ADB]
-      if self.serial:
+      if self.serial and self.host and self.port:
+        adb_cmd.extend(['-s', self.serial, '-H', self.host, '-P', str(self.port)])
+      elif self.serial:
         adb_cmd.extend(['-s', self.serial])
       adb_cmd.append(name)
       if args:

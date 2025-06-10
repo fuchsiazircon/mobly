@@ -519,7 +519,7 @@ class AndroidDevice:
       device.
   """
 
-  def __init__(self, serial=''):
+  def __init__(self, serial='', host='', port=None):
     self._serial = str(serial)
     # logging.log_path only exists when this is used in an Mobly test run.
     _log_path_base = utils.abs_path(getattr(logging, 'log_path', '/tmp/logs'))
@@ -532,7 +532,7 @@ class AndroidDevice:
     )
     self._build_info = None
     self._is_rebooting = False
-    self.adb = adb.AdbProxy(serial)
+    self.adb = adb.AdbProxy(serial, host, port)
     self.fastboot = fastboot.FastbootProxy(serial)
     if self.is_rootable:
       self.root_adb()

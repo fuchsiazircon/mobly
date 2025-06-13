@@ -83,7 +83,9 @@ UNKNOWN_UID = -1
 _SOCKET_CONNECTION_TIMEOUT = 60
 
 # Maximum time to wait for a response message on the socket.
-_SOCKET_READ_TIMEOUT = 60 * 10
+# Limit the time to under 6 minutes, the standard I/O timeout on Fuchsia
+# infrastructure bots.
+_SOCKET_READ_TIMEOUT = 60 * 10 - 10
 
 # The default timeout for callback handlers returned by this client
 _CALLBACK_DEFAULT_TIMEOUT_SEC = 60 * 2

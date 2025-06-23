@@ -31,6 +31,10 @@ from mobly import utils
 class Error(Exception):
   pass
 
+EXIT_OK = 0
+EXIT_FAIL = 1
+EXIT_ABORT_ALL = 40
+
 
 def main(argv=None):
   """Execute the test class in a test module.
@@ -68,7 +72,7 @@ def main(argv=None):
     tests = args.tests
   console_level = logging.DEBUG if args.verbose else logging.INFO
   # Execute the test class with configs.
-  ok = True
+  exit_code = EXIT_OK
   for config in test_configs:
     runner = TestRunner(
         log_dir=config.log_path, testbed_name=config.testbed_name
@@ -77,14 +81,13 @@ def main(argv=None):
       runner.add_test_class(config, test_class, tests)
       try:
         runner.run()
-        ok = runner.results.is_all_pass and ok
+        exit_code = exit_code if runner.results.is_all_pass else EXIT_FAIL
       except signals.TestAbortAll:
-        pass
+        exit_code = EXIT_ABORT_ALL
       except Exception:
         logging.exception('Exception when executing %s.', config.testbed_name)
-        ok = False
-  if not ok:
-    sys.exit(1)
+        exit_code = EXIT_FAIL
+  sys.exit(exit_code)
 
 
 def parse_mobly_cli_args(argv):

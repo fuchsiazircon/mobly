@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44f5b83_45483481",
+        "filename": "mobly/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 29355
+      },
+      "writtenOn": "2025-06-24T20:26:34Z",
+      "side": 1,
+      "message": "I suspect this won\u0027t do what you intend because there\u0027s no split operation at this point right?\n\nE.g. I would expect that you\u0027re getting a string like \"PID\\n123\\n456\\n...\" here, so `[1:]` is going to remove just the first character.\n\nI think you might want: .split(\u0027\\n\u0027, 1)[1] ?\n```suggestion\n      ps_results \u003d subprocess.check_output(command).decode().strip().split(\u0027\\n\u0027, 1)[1]\n```",
+      "revId": "032cbd3382fc2839f453e06151f2b3c59adf6783",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

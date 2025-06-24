@@ -282,10 +282,9 @@ def _collect_process_tree(starting_pid):
           'pid',
           '--ppid',
           str(pid),
-          '--noheaders',
       ]
     try:
-      ps_results = subprocess.check_output(command).decode().strip()
+      ps_results = subprocess.check_output(command).decode().strip().split('\n', 1)[1]
     except subprocess.CalledProcessError:
       # Ignore if there is not child process.
       continue

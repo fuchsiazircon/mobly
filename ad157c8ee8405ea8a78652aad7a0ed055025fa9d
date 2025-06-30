@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5543a811_241c9029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62379
+      },
+      "writtenOn": "2025-06-30T23:41:54Z",
+      "side": 1,
+      "message": "If we wind up wanting to do this again, I think that this is actually more correct. The previous version allowed other tests to run after the signal was raised (as upstream also does)",
+      "revId": "ad157c8ee8405ea8a78652aad7a0ed055025fa9d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}

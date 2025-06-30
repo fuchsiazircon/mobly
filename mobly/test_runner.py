@@ -32,6 +32,9 @@ class Error(Exception):
   pass
 
 
+EXIT_ABORT_ALL = 40
+
+
 def main(argv=None):
   """Execute the test class in a test module.
 
@@ -79,7 +82,7 @@ def main(argv=None):
         runner.run()
         ok = runner.results.is_all_pass and ok
       except signals.TestAbortAll:
-        pass
+        sys.exit(EXIT_ABORT_ALL)  # Exit now, without running any more tests.
       except Exception:
         logging.exception('Exception when executing %s.', config.testbed_name)
         ok = False
